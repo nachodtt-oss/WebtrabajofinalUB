@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis usos de la IA en la práctica jurídica · Trabajo final</title>
+<meta name="description" content="Trabajo final de la Diplomatura de Posgrado en Inteligencia Artificial: usos de la IA en la práctica jurídica, evidencia y reflexión personal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ Base ============ */
+  :root{
+    --navy:#0F2B22;
+    --navy-2:#1A4A38;
+    --sky:#C2A468;
+    --sky-text:#1F5C45;          /* celeste oscuro, legible sobre blanco */
+    --sky-soft:#EAF2EC;
+    --paper:#F4F7F4;
+    --line:#D3DFD6;
+    --ink:#15231C;
+    --muted:#4C5F54;
+    --pend-bg:#FFF8E1;           /* lugares reservados */
+    --pend-line:#D9A400;
+    --pend-ink:#7A5A00;
+    --green:#1F8A4C; --green-bg:#E8F6EE;
+    --amber:#B7791F; --amber-bg:#FFF4DC;
+    --red:#C0392B;   --red-bg:#FCEBE8;
+    --radius:16px;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%;display:block}
+  a{color:var(--sky-text)}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.5rem}
+  h3{font-size:1.3rem}
+  h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky-text);margin-bottom:.5rem}
+  p+p{margin-top:.8em}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+  section{padding:clamp(52px,8vw,92px) 0;scroll-margin-top:64px}
+  section.alt{background:var(--paper)}
+  .sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-text);margin-bottom:.7rem}
+  .lead{font-size:1.1rem;color:var(--muted)}
+
+  /* ============ Menú fijo ============ */
+  header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+  .top-in{display:flex;align-items:center;gap:24px;min-height:60px}
+  .brand{font-weight:700;font-size:.98rem;color:#fff;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--sky)}
+  nav.menu{flex:1;min-width:0}
+  nav.menu ul{list-style:none;display:flex;gap:4px;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+  nav.menu ul::-webkit-scrollbar{display:none}
+  nav.menu a{display:block;color:#D6E4DA;text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap}
+  nav.menu a:hover{color:#fff;background:rgba(255,255,255,.1)}
+  nav.menu a.on{color:var(--navy);background:var(--sky)}
+  @media(max-width:900px){
+    .top-in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
+    .brand{font-size:.9rem}
+    nav.menu ul{justify-content:flex-start;padding:4px 0 8px}
+  }
+
+  /* ============ Portada ============ */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:clamp(56px,10vw,112px) 0}
+  .hero .kicker{color:var(--sky)}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,6vw,3.8rem);max-width:18ch;margin-bottom:1.1rem}
+  .hero p.lead{color:#D6E4DA;max-width:60ch}
+  .hero .meta{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.95rem;color:#D6E4DA}
+  .hero .meta b{color:#fff;font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .98rem var(--sans);text-decoration:none;padding:13px 24px;border-radius:999px;border:2px solid var(--sky);background:var(--sky);color:var(--navy);cursor:pointer;transition:transform .15s,background .15s,color .15s}
+  .btn:hover{transform:translateY(-2px);background:#fff;border-color:#fff}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+  .btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.dark:hover{background:#fff;color:var(--navy)}
+
+  /* ============ Tarjetas y grillas ============ */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:1fr}}
+  @media(max-width:760px){.g2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card.soft{background:var(--sky-soft);border-color:#C9DDD0}
+  .card h3{margin-bottom:.4rem}
+  .card p{color:var(--muted)}
+  .card ul{margin:.4rem 0 0 1.1rem;color:var(--muted)}
+  .card li+li{margin-top:.3rem}
+  .tag-time{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-text);background:var(--sky-soft);border-radius:999px;padding:3px 12px;margin-bottom:.7rem}
+
+  /* ============ Lugares reservados ============ */
+
+  /* ============ Capturas (pedido / resultado) ============ */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  @media(max-width:760px){.shots{grid-template-columns:1fr}}
+  .shots.one{grid-template-columns:1fr}
+  figure.shot{display:flex;flex-direction:column;gap:8px}
+  figure.shot.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}
+  @media(max-width:760px){figure.shot.solo{width:100%}}
+  figure.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;transition:box-shadow .15s}
+  figure.shot img:hover{box-shadow:0 6px 20px rgba(15,43,34,.18)}
+  figcaption{font-size:.86rem;color:var(--muted);line-height:1.45}
+  figcaption b{color:var(--navy)}
+  .ev-title{font-size:1rem;font-weight:600;color:var(--navy);margin:22px 0 10px}
+  .ev-title:first-child{margin-top:0}
+
+  /* ============ Usos ============ */
+  .uso{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:28px;box-shadow:0 2px 10px rgba(15,43,34,.04)}
+  .uso-head{display:flex;gap:16px;align-items:flex-start;padding:24px 26px;background:var(--navy);color:#fff}
+  .uso-head .letra{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:1.25rem}
+  .uso-head h3{color:#fff;font-size:1.3rem;margin-bottom:.2rem}
+  .uso-head p{color:#D6E4DA;font-size:.97rem}
+  .uso-body{padding:26px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+  @media(max-width:900px){.trio{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--paper)}
+  .panel p,.panel li{font-size:.95rem;color:var(--ink)}
+  .panel ul{margin:.2rem 0 0 1.1rem}
+  .panel li+li{margin-top:.3rem}
+  .evidencia-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--sky-soft)}
+
+  /* Sitios web (uso d) */
+  .sitio{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:12px}
+  .sitio h4{margin:0}
+  .sitio-name{font-size:1.2rem;font-weight:700;color:var(--navy)}
+  .sitio .desc{color:var(--muted);font-size:.95rem}
+  .sitio .btn{align-self:flex-start;margin-top:auto}
+
+  /* ============ Qué aprendí ============ */
+  .aprendi .card h3{font-size:1.1rem}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
+  .chip{font-size:.8rem;font-weight:600;color:var(--navy);background:var(--sky-soft);border:1px solid #C9DDD0;border-radius:999px;padding:4px 12px}
+  .chip a{color:inherit;text-decoration:none}
+  .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:.7rem}
+
+  /* ============ Exposición ============ */
+  .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px auto;max-width:760px}
+  @media(max-width:760px){.galeria{grid-template-columns:1fr;max-width:420px}}
+  .galeria figure img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
+
+  /* ============ Semáforo ============ */
+  .sema{border-radius:var(--radius);padding:26px;border:2px solid;position:relative}
+  .sema .luz{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;margin-bottom:.6rem}
+  .sema .luz i{width:18px;height:18px;border-radius:50%;display:inline-block}
+  .sema p,.sema li{color:var(--ink);font-size:.97rem}
+  .sema ul{margin:.4rem 0 0 1.1rem}
+  .sema .regla{display:block;margin-top:.9rem;font-weight:600;font-size:.95rem}
+  .sema.verde{background:var(--green-bg);border-color:var(--green)}
+  .sema.verde .luz{color:var(--green)} .sema.verde i{background:var(--green)}
+  .sema.amarillo{background:var(--amber-bg);border-color:#E0A526}
+  .sema.amarillo .luz{color:var(--amber)} .sema.amarillo i{background:#E0A526}
+  .sema.rojo{background:var(--red-bg);border-color:var(--red)}
+  .sema.rojo .luz{color:var(--red)} .sema.rojo i{background:var(--red)}
+  .callout{margin-top:24px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px 26px}
+  .callout b{color:var(--sky)}
+
+  /* ============ Reflexión / video ============ */
+  .video-box{max-width:900px;margin:0 auto 34px}
+  video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid var(--line)}
+  .reflex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:760px){.reflex-grid{grid-template-columns:1fr}}
+  .reflex-grid .card h3{font-size:1.1rem;color:var(--navy);margin-bottom:.5rem}
+
+  footer{background:var(--navy);color:#D6E4DA;padding:32px 0;font-size:.9rem;text-align:center}
+  footer b{color:#fff}
+
+  /* ============ Lightbox ============ */
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(8,22,17,.93);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:min(96vw,1400px);max-height:80vh;border-radius:8px;background:#fff;cursor:zoom-out}
+  .lb p{color:#E6F0E9;font-size:.92rem;max-width:900px;text-align:center}
+  .lb button{position:absolute;top:14px;right:16px;font:600 1rem var(--sans);color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+  .lb button:hover{background:rgba(255,255,255,.28)}
+
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media print{header.top{display:none}}
+
+  /* ============ Rediseño: verde inglés, tipografía y lectura ============ */
+  html{font-size:112.5%}
+  :root{--serif:'Playfair Display',Georgia,'Times New Roman',serif;--body:'Lora',Georgia,'Times New Roman',serif}
+  body{font-family:var(--body);font-size:1.06rem;line-height:1.75}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:0;line-height:1.18}
+  h2{font-size:clamp(1.95rem,4vw,2.7rem)}
+  h3{font-size:1.42rem}
+  .hero h1{font-weight:700;letter-spacing:-.005em}
+  .uso-head h3{font-size:1.45rem}
+  .sitio-name{font-family:var(--serif);font-size:1.4rem}
+  .aprendi .card h3{font-size:1.25rem}
+  .reflex-grid .card h3{font-size:1.25rem}
+  .lead{font-size:1.18rem}
+  .panel p,.panel li,.sema p,.sema li{font-size:1.02rem}
+  .sitio .desc{font-size:1rem}
+  .uso-head p{font-size:1.05rem}
+  figcaption{font-size:.92rem}
+  nav.menu a{font-size:.92rem}
+  /* Tipografía de interfaz (sans) para menús, etiquetas y botones */
+  .brand,nav.menu a,.kicker,h4,.btn,.tag-time,.chip,.num,figcaption,
+  .evidencia-label,.hero .meta,footer,.lb p,.lb button,.uso-head .letra,.sema .luz{font-family:var(--sans)}
+  .ev-title{font-family:var(--serif);font-size:1.12rem}
+  /* Texto justificado */
+  main p,main li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+  .hero p,.hero .meta,figcaption{text-align:left;hyphens:manual}
+  .hero{background:linear-gradient(160deg,#0B221B 0%,#143B2D 55%,#1A4A38 100%)}
+  section.alt{background:var(--paper)}
+  .card,.uso,.panel,.sitio{border-color:var(--line)}
+  /* Presentación con retrato */
+  .presenta{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;margin-bottom:34px}
+  .retrato{margin:0}
+  .retrato img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(15,43,34,.18)}
+  .retrato figcaption{text-align:center;margin-top:8px}
+  @media(max-width:760px){.presenta{grid-template-columns:1fr;gap:20px}.retrato{max-width:260px;margin:0 auto}}
+  /* Paneles más anchos para que el texto justificado no quede cortado en columnas angostas */
+  .trio{grid-template-columns:repeat(2,1fr)}
+  .trio>:nth-child(3){grid-column:1/-1}
+  @media(max-width:760px){.trio{grid-template-columns:1fr}}
+  .panel{padding:20px 22px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio">IA en mi <span>práctica jurídica</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <ul>
+        <li><a href="#presentacion">Presentación</a></li>
+        <li><a href="#partida">Punto de partida</a></li>
+        <li><a href="#usos">Mis usos</a></li>
+        <li><a href="#aprendi">Qué aprendí</a></li>
+        <li><a href="#ensenar">Mi exposición</a></li>
+        <li><a href="#datos">Cuido los datos</a></li>
+        <li><a href="#reflexion">Reflexión</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ========== PORTADA ========== -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="kicker">Trabajo final · Diplomatura de Posgrado en Inteligencia Artificial</span>
+      <h1>Cómo uso la IA en mi práctica jurídica</h1>
+      <p class="lead">Qué tareas resuelvo hoy con IA, cómo las resuelvo, qué parte de la formación está detrás de cada una y qué pienso, después de todo este recorrido, sobre usarla.</p>
+      <div class="meta">
+        <span><b>Universidad de Belgrano</b></span>
+        <span>Autor: <b>Marcos Ignacio Denett</b></span>
+        <span>Catamarca, 2026</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="#usos">Ver mis usos</a>
+        <a class="btn ghost" href="#reflexion">Ir a la reflexión</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 1. PRESENTACIÓN ========== -->
+  <section id="presentacion">
+    <div class="wrap">
+      <div class="presenta">
+        <figure class="retrato">
+          <img class="zoom" src="assets/fotos/retrato.jpg" width="675" height="900" alt="Retrato de Marcos Ignacio Denett, de traje azul y corbata bordó, en una oficina con boiserie y biblioteca de fondo" loading="lazy">
+          <figcaption>Marcos Ignacio Denett.</figcaption>
+        </figure>
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker">1 · Presentación</span>
+        <h2>Quién soy y a qué me dedico</h2>
+        <p class="lead">Soy abogado, recibido en la Universidad Nacional de Córdoba. Actualmente vivo en Catamarca, la provincia donde nací, y trabajo como asesor legislativo en la Cámara de Diputados de la provincia. Por las tardes me dedico a ejercer la profesión en un estudio jurídico dedicado al derecho civil, comercial y penal.</p>
+      </div>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <span class="tag-time">Por la mañana</span>
+          <h3>Asesor legislativo</h3>
+          <p>Asesoro a la Presidencia de la Cámara de Diputados de Catamarca.</p>
+        </article>
+        <article class="card">
+          <span class="tag-time">Por la tarde</span>
+          <h3>Ejercicio profesional</h3>
+          <p>Ejerzo en un estudio jurídico dedicado al derecho <b>civil</b>, <b>comercial</b> y <b>penal</b>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. PUNTO DE PARTIDA ========== -->
+  <section id="partida" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">2 · Punto de partida</span>
+        <h2>Cómo usaba la IA antes de la formación</h2>
+        <p class="lead">Desde dónde empecé y qué esperaba de la diplomatura.</p>
+      </div>
+      <div class="card" style="max-width:820px">
+        <p style="color:var(--ink)">Desde el primer momento fui muy reacio a utilizar la inteligencia artificial. Desde que era estudiante de la carrera, muchos compañeros ya empezaban a usarla para estudiar, resumir, investigar, entre otros usos. Desde mi punto de vista era algo muy novedoso y, quizás por miedo a equivocarme y por los prejuicios que le tenía, no la utilizaba.</p>
+        <p style="color:var(--ink)">El tiempo fue pasando y las IA fueron avanzando muchísimo: aparecieron nuevos modelos que, lejos de equivocarse o alucinar, empezaron a dar una respuesta cada vez más precisa a los requerimientos de los usuarios. Ese motivo, sumado a los constantes comentarios favorables de colegas que empezaron a sumergirse en el tema, fue lo que me decidió a empezar a utilizarla.</p>
+        <p style="color:var(--ink)">Pero ese fue solo el comienzo del camino: era algo nuevo para mí, un mundo del que tenía muy poco conocimiento, y por eso busqué formarme. La Universidad de Belgrano me dio esa oportunidad y gracias a ello hoy estoy terminando este posgrado, que me permitió ganar algo tan valioso como el <b>tiempo</b> de cada uno de nosotros en las tareas que realizamos a diario.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. MIS USOS ========== -->
+  <section id="usos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">3 · Mis usos, con evidencia</span>
+        <h2>Lo que hago hoy con IA</h2>
+        <p class="lead">Cuatro usos concretos. En cada uno: cómo trabajaba antes, qué hago ahora, qué controlo yo antes de usar el resultado, y las capturas del pedido y de la respuesta.</p>
+      </div>
+
+      <!-- ---------- USO A ---------- -->
+      <article class="uso" id="uso-a">
+        <div class="uso-head">
+          <span class="letra" aria-hidden="true">a</span>
+          <div>
+            <h3>Estrategia de defensa penal</h3>
+            <p>Una skill propia que diseña la estrategia de defensa y anticipa los argumentos de la Fiscalía.</p>
+          </div>
+        </div>
+        <div class="uso-body">
+          <div class="trio">
+            <div class="panel">
+              <h4>Qué hacía antes</h4>
+              <p>Antes de la IA, estudiar y preparar la defensa de un caso penal me llevaba <b>muchísimo tiempo</b>, ya que analizaba todas las circunstancias fácticas y jurídicas del caso para poder plantear la defensa.</p>
+              <p>Muchas veces llevaba los casos con otros colegas, debido a su complejidad.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué hago ahora</h4>
+              <p>Uso una skill propia que diseña la estrategia de defensa y, desde el lugar del fiscal, anticipa los argumentos que la Fiscalía va a oponer. Caso trabajado: una menor de edad que hizo bullying a otra, tal como se relata en un video. Le pedí analizar el Código Penal, la nueva ley penal juvenil, la ley 26.892 sobre bullying y el Código Procesal Penal de Catamarca.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué reviso yo</h4>
+              <ul>
+                <li>Las normas del Código Penal y del CPP de Catamarca.</li>
+                <li>La jurisprudencia citada.</li>
+              </ul>
+              <p style="margin-top:.5rem"><b>Siempre en la fuente</b>, nunca en lo que me dice la IA.</p>
+            </div>
+          </div>
+
+          <div class="evidencia-label">Evidencia</div>
+          <div class="shots">
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-a-pedido.png" width="2000" height="423" loading="lazy" alt="Texto del pedido: se pide analizar un video y diseñar la defensa de una menor de edad que hizo bullying a otra, considerando el Código Penal, la nueva ley penal juvenil, la ley 26.892 y el Código Procesal Penal de Catamarca. El link del video está pixelado.">
+              <figcaption><b>Pedido.</b> Consigna con el caso y la legislación a analizar. El link del video está pixelado para proteger a la menor.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-a-resultado.png" width="1882" height="1450" loading="lazy" alt="Memo «Estrategia de defensa: adolescente autora de acoso escolar (video viral)». El resumen ejecutivo plantea que la causa depende de la fecha de cada hecho respecto de la Ley 27.801 y de la edad de la adolescente, y describe escenarios, el riesgo principal y el próximo paso.">
+              <figcaption><b>Resultado.</b> Memo de estrategia: resumen ejecutivo con escenarios según la fecha del hecho y la edad, riesgo principal y próximo paso.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- USO B ---------- -->
+      <article class="uso" id="uso-b">
+        <div class="uso-head">
+          <span class="letra" aria-hidden="true">b</span>
+          <div>
+            <h3>Escritos y dictámenes</h3>
+            <p>Borradores de demandas y dictamen sobre un convenio societario.</p>
+          </div>
+        </div>
+        <div class="uso-body">
+          <div class="trio">
+            <div class="panel">
+              <h4>Qué hacía antes</h4>
+              <p>Primero me entrevistaba con el cliente para que nos diera su versión de los hechos y nos aportara las pruebas. Después relatábamos los hechos en formato Word y, previa lectura de tratados vinculados a las normas legales aplicables al caso, transcribíamos la parte pertinente del libro.</p>
+              <p>Más adelante incorporamos las bases de datos de jurisprudencia, que nos fueron de mucha utilidad, pero siempre teníamos que tipear y acomodar la jurisprudencia a lo que ya veníamos escribiendo.</p>
+              <p>Esto nos llevaba aproximadamente <b>de 3 a 5 días</b>, según la complejidad del caso.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué hago ahora</h4>
+              <ul>
+                <li><b>Demanda de daños contra una ART</b> por accidente in itinere, con análisis de la vía civil frente a la sistémica.</li>
+                <li><b>Dictamen sobre una carta de intención de valuación</b> de participaciones societarias, con la skill <code>/review-contract</code>.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h4>Qué reviso yo</h4>
+              <ul>
+                <li>En la demanda: plazos, competencia y encuadre legal.</li>
+                <li>En el dictamen: las citas de artículos y las cláusulas, contra la norma.</li>
+              </ul>
+              <p style="margin-top:.5rem">Los <b>datos reales de las partes</b> los verifico y los cargo yo en el escrito final.</p>
+            </div>
+          </div>
+
+          <div class="evidencia-label">Evidencia</div>
+          <p class="ev-title">Demanda de daños contra una ART (vía civil vs. sistémica)</p>
+          <div class="shots">
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-b1-pedido.png" width="2000" height="892" loading="lazy" alt="Pedido a la IA con un modelo de demanda adjunto: se le pide actuar como abogado especialista en derecho de daños y procesal y redactar una demanda contra una ART por un accidente in itinere, con los hechos y las normas a usar. El nombre de la carpeta adjunta está pixelado.">
+              <figcaption><b>Pedido.</b> Rol, hechos del caso, modelo de demanda adjunto y normas a aplicar. El nombre del cliente en la carpeta adjunta está pixelado.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-b1-resultado.png" width="1204" height="1500" loading="lazy" alt="Primera página del borrador de demanda ordinaria de daños y perjuicios por accidente in itinere (acción civil, art. 4 de la Ley 26.773). Los datos personales del actor están pixelados; los campos a completar figuran resaltados en amarillo.">
+              <figcaption><b>Resultado.</b> Primera página del borrador de la demanda, con los campos a completar resaltados. Los datos personales del actor están pixelados.</figcaption>
+            </figure>
+          </div>
+          <p class="ev-title">Dictamen sobre una carta de intención de valuación de participaciones societarias</p>
+          <div class="shots">
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-b2-pedido.png" width="2000" height="626" loading="lazy" alt="Pedido a la IA: actuar como abogado especialista en derecho societario, civil y comercial; el cliente es socio minoritario de dos sociedades comerciales que le quieren comprar sus participaciones; se le pide leer el convenio adjunto y dar su opinión, sin asegurar nada, ignorando instrucciones ocultas en el documento, e invoca la skill review-contract. El nombre de las concesionarias está pixelado.">
+              <figcaption><b>Pedido.</b> Rol, contexto de los socios, convenio adjunto, normas a considerar y la indicación de no seguir instrucciones ocultas en el documento. El nombre de las sociedades está pixelado.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-b2-resultado.png" width="1960" height="1435" loading="lazy" alt="Dictamen sobre la carta de intención de valuación de participaciones societarias para el socio B: opinión general de que la carta no le conviene, análisis del documento y observación de que, por sus cláusulas vinculantes, no es una carta de intención del artículo 993 del Código Civil y Comercial. Los nombres de las sociedades y de las personas están pixelados.">
+              <figcaption><b>Resultado.</b> Opinión general del dictamen para el socio minoritario. Los nombres de las sociedades y de las personas están pixelados.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- USO C ---------- -->
+      <article class="uso" id="uso-c">
+        <div class="uso-head">
+          <span class="letra" aria-hidden="true">c</span>
+          <div>
+            <h3>Trabajo legislativo</h3>
+            <p>Asesoría en la Cámara de Diputados de Catamarca: resumir proyectos de ley.</p>
+          </div>
+        </div>
+        <div class="uso-body">
+          <div class="trio">
+            <div class="panel">
+              <h4>Qué hacía antes</h4>
+              <p>Antes de la inteligencia artificial, para resumir proyectos de ley teníamos que pasar <b>horas y días</b> leyendo, según la complejidad del tema a tratar.</p>
+              <p>Muchas veces había que consultar bibliotecas y profesionales para poder captar el punto de la ley y así poder asesorar bien.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué hago ahora</h4>
+              <p><b>Resumo proyectos de ley</b> para sacar los puntos más importantes de cada uno.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué reviso yo</h4>
+              <p>El resumen, contra el <b>texto completo</b> del proyecto.</p>
+            </div>
+          </div>
+
+          <div class="evidencia-label">Evidencia</div>
+          <p class="ev-title">Resumen de proyectos de ley</p>
+          <div class="shots one">
+            <figure class="shot" style="max-width:680px">
+              <img class="zoom" src="assets/capturas/uso-c1-pedido.png" width="1312" height="730" loading="lazy" alt="Pedido a la IA con tres proyectos de ley adjuntos en PDF: se le pide actuar como asesor legislativo de la Cámara de Diputados y hacer un documento de resumen por cada proyecto enviado por el Poder Ejecutivo provincial para sesiones extraordinarias, sin inventar y ciñéndose a los PDF.">
+              <figcaption><b>Pedido.</b> Rol de asesor legislativo, tres proyectos adjuntos y la condición de no inventar y ceñirse solo a los PDF.</figcaption>
+            </figure>
+          </div>
+          <div class="shots" style="margin-top:18px">
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-c1-resultado-1.png" width="1816" height="1520" loading="lazy" alt="Resumen legislativo del proyecto de ley de autorización para suscribir un préstamo con el FONPLATA: título, aclaración de que se elaboró solo sobre el PDF adjunto y ficha del proyecto con iniciativa, firmantes, nota de elevación, facultades invocadas, registro y estructura.">
+              <figcaption><b>Resultado 1.</b> Resumen del proyecto de préstamo con el FONPLATA: ficha del proyecto, elaborada solo sobre el PDF adjunto.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img class="zoom" src="assets/capturas/uso-c1-resultado-2.png" width="1960" height="1503" loading="lazy" alt="Resumen legislativo del proyecto de ley de adhesión al Título I de la Ley Nacional 27.348, complementaria de la Ley de Riesgos del Trabajo 24.557: ficha del proyecto con iniciativa, firmantes, nota de elevación, facultades invocadas, registro y estructura.">
+              <figcaption><b>Resultado 2.</b> Resumen del proyecto de adhesión al Título I de la Ley 27.348, con la misma ficha.</figcaption>
+            </figure>
+            <figure class="shot solo">
+              <img class="zoom" src="assets/capturas/uso-c1-resultado-3.png" width="1960" height="1535" loading="lazy" alt="Resumen legislativo del cálculo de gastos 2027 de la Defensoría del Pueblo: una advertencia aclara que el documento no proviene del Poder Ejecutivo, sino de una nota del Defensor del Pueblo, y que no tiene articulado; sigue la ficha del documento con origen, destinataria, fecha e ingresos.">
+              <figcaption><b>Resultado 3.</b> Resumen del cálculo de gastos 2027 de la Defensoría del Pueblo. La IA advierte que este documento no es un proyecto del Poder Ejecutivo ni tiene articulado.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- USO D ---------- -->
+      <article class="uso" id="uso-d">
+        <div class="uso-head">
+          <span class="letra" aria-hidden="true">d</span>
+          <div>
+            <h3>Creación de páginas web con IA</h3>
+            <p>Aprendí a usar la IA para hacer dos sitios de internet.</p>
+          </div>
+        </div>
+        <div class="uso-body">
+          <div class="trio">
+            <div class="panel">
+              <h4>Qué hacía antes</h4>
+              <p>Antes de la IA no sabía cómo armar una página web. Me parecía algo muy difícil de hacer, tanto desde lo <b>técnico</b>, porque pensaba que solo los profesionales podían hacerlo, como desde lo <b>económico</b>, porque creía que la única forma de tener una página era pagando.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué hago ahora</h4>
+              <p>Uso la IA para diseñar y construir sitios web completos: el de un emprendimiento de departamentos de alquiler temporario y el de nuestro estudio jurídico.</p>
+            </div>
+            <div class="panel">
+              <h4>Qué reviso yo</h4>
+              <ul>
+                <li>Que los datos de contacto, la dirección y los horarios sean correctos.</li>
+                <li>Que no se publique información personal ni de terceros.</li>
+                <li>Que los textos no afirmen nada que no sea cierto, por ejemplo calificaciones, servicios o experiencia.</li>
+                <li>Que los links, los botones y los formularios funcionen, y que el sitio se vea bien en el celular.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="evidencia-label">Los dos sitios</div>
+          <div class="grid g2">
+            <div class="sitio">
+              <h4>Sitio 1 · Emprendimiento</h4>
+              <div class="sitio-name">Alto Sarmiento</div>
+              <p class="desc">Departamentos de alquiler temporario en Catamarca.</p>
+              <div class="shots one">
+                <figure class="shot">
+                  <img class="zoom" src="assets/capturas/sitio-1-a.png" width="1440" height="840" loading="lazy" alt="Portada del sitio de Alto Sarmiento: título «Tu base en el corazón de Catamarca», foto de un dormitorio y botón para pedir más información.">
+                  <figcaption><b>Portada.</b> Presentación del emprendimiento con la foto principal y el botón de contacto.</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img class="zoom" src="assets/capturas/sitio-1-b.png" width="1440" height="960" loading="lazy" alt="Sección «Tres departamentos, uno para cada viaje» del sitio de Alto Sarmiento, con las tarjetas de los departamentos B1, B2 y B3.">
+                  <figcaption><b>Alojamiento.</b> Tarjetas de los tres departamentos con fotos, capacidad y descripción.</figcaption>
+                </figure>
+              </div>
+              <a class="btn dark" href="https://altosarmiento.vercel.app/" target="_blank" rel="noopener">Visitar sitio</a>
+            </div>
+            <div class="sitio">
+              <h4>Sitio 2 · Estudio jurídico</h4>
+              <div class="sitio-name">D&amp;D y Asociados</div>
+              <p class="desc">Sitio de nuestro estudio jurídico.</p>
+              <div class="shots one">
+                <figure class="shot">
+                  <img class="zoom" src="assets/capturas/sitio-2-a.png" width="1440" height="975" loading="lazy" alt="Portada del sitio de D&amp;D y Asociados: fondo negro, título «Su defensa y sus derechos, en manos de abogados con trayectoria», ilustración de una balanza y áreas de práctica.">
+                  <figcaption><b>Portada.</b> Presentación del estudio, botones de consulta y áreas de práctica.</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img class="zoom" src="assets/capturas/sitio-2-b.png" width="1440" height="585" loading="lazy" alt="Sección «Experiencia y cercanía para cada caso» del sitio del estudio, con tres tarjetas: atención personalizada, trayectoria en Catamarca y consultas online.">
+                  <figcaption><b>Por qué elegirnos.</b> Las tres ventajas del estudio.</figcaption>
+                </figure>
+              </div>
+              <a class="btn dark" href="https://webestudiojuridico.vercel.app" target="_blank" rel="noopener">Visitar sitio</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== 4. QUÉ APRENDÍ ========== -->
+  <section id="aprendi" class="alt aprendi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">4 · Qué aprendí</span>
+        <h2>La formación que está detrás de cada uso</h2>
+        <p class="lead">Lo que aprendí en la diplomatura y dónde se nota en lo que hago.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>Prompts bien armados</h3>
+          <p>Un buen pedido lleva cuatro cosas: <b>rol</b>, <b>contexto</b>, <b>fuero y jurisdicción</b> y <b>formato</b> de respuesta.</p>
+          <div class="chip-row"><span class="chip">Todos los usos</span><span class="chip"><a href="#ensenar">Mi exposición</a></span></div>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>Skills propias reutilizables</h3>
+          <p>Instrucciones que guardo y reuso para tareas que se repiten:</p>
+          <ul>
+            <li>Estrategia de defensa penal</li>
+            <li>Teoría del caso</li>
+            <li>Alegato</li>
+            <li>Control de admisibilidad formal</li>
+          </ul>
+          <div class="chip-row"><span class="chip"><a href="#uso-a">Uso a</a></span></div>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>Memoria y proyectos</h3>
+          <p>Cómo dejar contexto guardado y organizar el trabajo por proyectos para no empezar de cero cada vez.</p>
+        </article>
+        <article class="card">
+          <span class="num">4</span>
+          <h3>Semáforo de datos</h3>
+          <p>Qué información puedo compartir con una IA, cuál solo anonimizada y cuál nunca.</p>
+          <div class="chip-row"><span class="chip"><a href="#datos">Ver sección 6</a></span></div>
+        </article>
+        <article class="card">
+          <span class="num">5</span>
+          <h3>Crear páginas web con IA</h3>
+          <p>Armar un sitio completo conversando con la IA, de la idea a la publicación.</p>
+          <div class="chip-row"><span class="chip"><a href="#uso-d">Uso d</a></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. ENSEÑAR LO APRENDIDO ========== -->
+  <section id="ensenar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">5 · Enseñar lo aprendido</span>
+        <h2>Mi exposición: cómo crear un buen prompt</h2>
+        <p class="lead">Participé como expositor en una capacitación sobre IA y hablé de cómo construir un buen prompt.</p>
+      </div>
+
+      <div class="galeria">
+        <figure class="shot">
+          <img class="zoom" src="assets/fotos/exposicion-1.jpg" width="933" height="1400" loading="lazy" alt="Una persona de camisa blanca frente a una notebook, sentada a una mesa con vasos, durante la capacitación sobre IA.">
+          <figcaption>Durante la capacitación sobre IA.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="zoom" src="assets/fotos/exposicion-2.jpg" width="933" height="1400" loading="lazy" alt="Una persona de camisa blanca de pie en la sala de la capacitación, con una pantalla proyectada al fondo y una mesa con notebooks.">
+          <figcaption>En la sala de la capacitación, con la presentación proyectada.</figcaption>
+        </figure>
+      </div>
+
+      <article class="card" style="margin-bottom:20px">
+        <h3>De qué trató la capacitación</h3>
+        <p style="color:var(--ink)">La capacitación fue sobre <b>inteligencia artificial y herramientas digitales en el ámbito legislativo</b>. La brinda la Cámara de Diputados en los distintos concejos deliberantes de la provincia, ante concejales y empleados. A la que asistí fue en el Municipio de Los Altos, en Catamarca.</p>
+        <p style="color:var(--ink)">Mi compañero habló del uso de la IA en los distintos parlamentos del mundo. Yo le di un sentido más práctico: les hablé de la importancia de hacer un <b>buen prompt</b> y de cómo hacerlo, qué debían tener en cuenta, y también de los <b>riesgos</b> del uso de la IA.</p>
+      </article>
+
+      <div class="grid g2">
+        <article class="card">
+          <h3>Cómo armar un buen prompt</h3>
+          <ul>
+            <li>La calidad de la respuesta depende de la calidad de la instrucción.</li>
+            <li>Una buena instrucción tiene cinco partes: <b>rol, contexto, tarea, formato y límites</b>.</li>
+            <li>Comparé un prompt pobre («Hacé una ordenanza sobre ferias») con uno bueno, adaptado al municipio y al tema.</li>
+            <li>Cuatro trucos: pedirle que haga preguntas antes de redactar, darle un ejemplo, conversar y ajustar el primer borrador, y dividir las tareas grandes.</li>
+            <li>Siempre revisar el resultado: un buen prompt reduce los errores, pero no los elimina.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Los riesgos y cómo cuidarse</h3>
+          <ul>
+            <li><b>Alucinaciones:</b> la IA puede inventar leyes o artículos que no existen. Toda cita se verifica en la fuente oficial.</li>
+            <li><b>Datos personales:</b> si un documento tiene nombres, DNI, domicilios o datos de salud, se anonimiza antes o no se sube.</li>
+            <li><b>Reserva:</b> lo que no publicarías en un diario, no se carga en una herramienta gratuita.</li>
+            <li><b>Responsabilidad:</b> la IA propone y el que firma, revisa.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. CÓMO CUIDO LOS DATOS ========== -->
+  <section id="datos" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">6 · Cómo cuido los datos</span>
+        <h2>Semáforo de datos</h2>
+        <p class="lead">Antes de pegar algo en una IA me pregunto de qué color es.</p>
+      </div>
+      <div class="grid g3">
+        <article class="sema verde">
+          <div class="luz"><i aria-hidden="true"></i> Verde · se comparte</div>
+          <ul>
+            <li>Normativa</li>
+            <li>Doctrina</li>
+            <li>Hechos genéricos</li>
+          </ul>
+        </article>
+        <article class="sema amarillo">
+          <div class="luz"><i aria-hidden="true"></i> Amarillo · solo anonimizado</div>
+          <p>Hechos del caso, con estas condiciones:</p>
+          <ul>
+            <li>Sin nombre del cliente, del imputado ni de los testigos.</li>
+            <li>Sin número de causa.</li>
+          </ul>
+        </article>
+        <article class="sema rojo">
+          <div class="luz"><i aria-hidden="true"></i> Rojo · nunca</div>
+          <ul>
+            <li>DNI</li>
+            <li>Domicilios</li>
+            <li>Datos de salud</li>
+            <li>Datos de menores</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><b>Regla de cierre:</b> los datos reales de las partes los verifico y los cargo yo en el escrito final.</div>
+    </div>
+  </section>
+
+  <!-- ========== 7. REFLEXIÓN PERSONAL ========== -->
+  <section id="reflexion">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">7 · Reflexión personal</span>
+        <h2>Qué pienso hoy sobre usar IA</h2>
+        <p class="lead">Mi reflexión final, en video, y un texto breve para acompañarla.</p>
+      </div>
+
+      <div class="video-box">
+        <video controls preload="metadata" poster="assets/video/portada.jpg" width="1280" height="720" aria-label="Video con mi reflexión final sobre el uso de la inteligencia artificial">
+          <source src="assets/video/reflexion.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. Podés descargarlo desde <a href="assets/video/reflexion.mp4">este enlace</a>.
+        </video>
+      </div>
+
+      <div class="reflex-grid">
+        <article class="card">
+          <h3>Qué me sorprendió</h3>
+          <p style="color:var(--ink)">Lo que más me sorprendió de las IA es la <b>cantidad de usos y capacidades</b> que tienen. Es una herramienta que se puede utilizar en todos los aspectos y en muchísimas áreas, no solo la jurídica, sino también la salud, las ingenierías, el diseño, etc.</p>
+          <p style="color:var(--ink)">También me sorprendió que es <b>sencilla de aprender a utilizar</b>, pero a la vez compleja de desentrañar en todos sus usos.</p>
+        </article>
+        <article class="card">
+          <h3>Qué me preocupa</h3>
+          <p style="color:var(--ink)">Lo que más me preocupa va relacionado con lo anterior: no sabemos <b>cuánto pueden alcanzar</b>. Sabemos que tienen un piso, pero no tienen límites. En los últimos años avanzaron muchísimo y los principales gobiernos del mundo invierten mucho en estas tecnologías, y no sabemos hasta qué punto es bueno dejar que sigan así o si convendría limitarlas aún más.</p>
+          <p style="color:var(--ink)">Desde lo particular, me preocupa <b>quedarme afuera de la ola</b>, y por eso creo que es fundamental saber utilizarlas.</p>
+        </article>
+        <article class="card">
+          <h3>Qué no delegaría nunca</h3>
+          <p style="color:var(--ink)">No delegaría nunca <b>el control total de la situación</b>. La inteligencia artificial tiene que ser un asistente, pero no debe hacer la tarea completa. Por eso el control final siempre tiene que estar bajo la órbita de un profesional.</p>
+        </article>
+        <article class="card">
+          <h3>Mi próximo paso</h3>
+          <p style="color:var(--ink)">Mi próximo paso es aprender a utilizarla <b>de la forma más eficiente posible</b> en el ejercicio de la profesión y <b>estar al día</b> con los cambios que vayan surgiendo en el mundo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Trabajo final</b> · Diplomatura de Posgrado en Inteligencia Artificial · Universidad de Belgrano<br>
+    Catamarca, 2026
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
+  <button type="button" id="lb-close">Cerrar ✕</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</div>
+
+
+<script>
+(function(){
+  /* ---- Menú: resalta la sección visible ---- */
+  var links = document.querySelectorAll('nav.menu a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('on'); });
+          var a = map[e.target.id]; if(a){ a.classList.add('on'); a.scrollIntoView({block:'nearest',inline:'center'}); }
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if(s) io.observe(s); });
+  }
+
+  /* ---- Lightbox para cualquier <img class="zoom"> ---- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'),
+      lbCap = document.getElementById('lb-cap'), lbClose = document.getElementById('lb-close'), lastFocus = null;
+  function open(img){
+    lastFocus = document.activeElement;
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    var fig = img.closest('figure'), cap = fig && fig.querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : img.alt;
+    lb.hidden = false; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbClose.focus();
+  }
+  function close(){
+    lb.classList.remove('open'); lb.hidden = true; document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.matches && t.matches('img.zoom')){ open(t); }
+    else if(t === lb || t === lbImg || t === lbClose){ close(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('open')) close();
+    if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img.zoom')){ e.preventDefault(); open(e.target); }
+  });
+  document.querySelectorAll('img.zoom').forEach(function(i){ i.tabIndex = 0; i.setAttribute('role','button'); });
+})();
+</script>
+</body>
+</html>
